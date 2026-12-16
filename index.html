@@ -36,6 +36,75 @@
     100% { transform:translateY(-110vh) translateX(var(--dx)) rotate(40deg); opacity:0; }
   }
 
+  /* ===== HALAMAN PIN ===== */
+  #pin-screen {
+    position:fixed; inset:0; z-index:200;
+    display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(180deg,#d6f2ff,#8fd0f5);
+    transition:opacity .9s ease, transform .9s ease;
+    padding:20px;
+  }
+  #pin-screen.hide { opacity:0; transform:scale(1.15); pointer-events:none; }
+
+  .pin-box {
+    background:var(--glass);
+    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    border:1.5px solid rgba(255,255,255,.9);
+    border-radius:28px;
+    padding:40px 30px 32px;
+    width:100%; max-width:340px;
+    text-align:center;
+    box-shadow:0 24px 60px rgba(1,73,124,.25);
+    animation:pinIn .8s ease;
+  }
+  @keyframes pinIn {
+    from { opacity:0; transform:translateY(30px) scale(.95); }
+    to   { opacity:1; transform:none; }
+  }
+  .pin-lock { font-size:52px; margin-bottom:10px; animation:bob 2.5s ease-in-out infinite; }
+  .pin-box h2 {
+    font-family:'Pacifico',cursive; font-weight:400;
+    font-size:26px; color:var(--deep); margin-bottom:4px;
+  }
+  .pin-hint { font-size:13px; font-weight:600; color:var(--mid); margin-bottom:22px; }
+
+  #pin-input {
+    width:100%; padding:14px 18px;
+    font-size:22px; text-align:center; letter-spacing:10px;
+    font-family:'Quicksand',sans-serif; font-weight:700;
+    border:2px solid #b3e5fc; border-radius:14px;
+    background:#fff; color:var(--deep);
+    outline:none; transition:border-color .3s ease, box-shadow .3s ease;
+  }
+  #pin-input:focus { border-color:var(--soft); box-shadow:0 0 0 4px rgba(79,195,247,.25); }
+  #pin-input::placeholder { letter-spacing:4px; color:#b3e5fc; }
+  #pin-input:disabled { opacity:.6; }
+
+  #pin-btn {
+    width:100%; margin-top:14px; padding:14px;
+    font-family:'Quicksand',sans-serif; font-weight:700; font-size:16px;
+    color:#fff; background:linear-gradient(90deg,#29b6f6,#0288d1);
+    border:none; border-radius:14px; cursor:pointer;
+    box-shadow:0 8px 20px rgba(2,136,209,.4);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  #pin-btn:hover { transform:translateY(-2px); box-shadow:0 12px 26px rgba(2,136,209,.5); }
+  #pin-btn:active { transform:translateY(0); }
+  #pin-btn:disabled { opacity:.6; cursor:not-allowed; transform:none; }
+
+  #pin-msg {
+    margin-top:14px; min-height:20px;
+    font-size:13px; font-weight:700; color:#d32f2f;
+  }
+  #pin-msg.ok { color:#2e7d32; }
+
+  @keyframes shake {
+    0%,100% { transform:translateX(0); }
+    20%,60% { transform:translateX(-8px); }
+    40%,80% { transform:translateX(8px); }
+  }
+  .shake { animation:shake .4s ease; }
+
   /* ===== AMPLOP ===== */
   #intro {
     position:fixed; inset:0; z-index:100;
@@ -74,7 +143,6 @@
   .env-seal { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); font-size:36px; z-index:5; animation:beat 1.3s infinite; transition:opacity .3s; }
   @keyframes beat { 0%,100%{transform:translate(-50%,-50%) scale(1)} 30%{transform:translate(-50%,-50%) scale(1.22)} }
 
-  /* FIX: saat open, letter naik ke atas front */
   .envelope.open .env-flap   { transform:rotateX(180deg); z-index:1; }
   .envelope.open .env-seal   { opacity:0; }
   .envelope.open .env-letter { transform:translateY(-55%); z-index:5; }
@@ -134,7 +202,6 @@
   .footer .h { display:inline-block; animation:beat2 1.3s infinite; }
   @keyframes beat2 { 30%{transform:scale(1.3)} }
 
-  /* tombol lihat lagi */
   .replay {
     display:inline-block; margin-top:18px; padding:10px 24px; border-radius:30px;
     background:var(--glass); border:1.5px solid #fff; color:var(--deep);
@@ -144,13 +211,11 @@
   }
   .replay:hover { transform:translateY(-3px); box-shadow:0 8px 20px rgba(1,73,124,.25); }
 
-  /* lightbox */
-  #lb { position:fixed; inset:0; z-index:200; background:rgba(1,40,70,.82); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); display:none; align-items:center; justify-content:center; padding:20px; cursor:zoom-out; }
+  #lb { position:fixed; inset:0; z-index:300; background:rgba(1,40,70,.82); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); display:none; align-items:center; justify-content:center; padding:20px; cursor:zoom-out; }
   #lb.show { display:flex; animation:fade .3s ease; }
   @keyframes fade { from{opacity:0} to{opacity:1} }
   #lb img { max-width:100%; max-height:88vh; border:8px solid #fff; border-radius:8px; box-shadow:0 20px 60px rgba(0,0,0,.5); }
 
-  /* tombol musik */
   #musicBtn {
     position:fixed; right:16px; bottom:16px; z-index:150; width:52px; height:52px; border-radius:50%;
     border:2px solid #fff; background:var(--glass); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
@@ -166,12 +231,14 @@
   .confetti { position:fixed; top:-20px; z-index:90; pointer-events:none; animation:fall linear forwards; }
   @keyframes fall { to { transform:translateY(105vh) rotate(720deg); opacity:.2; } }
 
-  /* mobile tweaks */
   @media (max-width:520px){
     .hero { padding:36px 18px 30px; border-radius:26px; }
     #typed { min-height:190px; font-size:14.5px; }
     .section-title { margin:50px 0 20px; }
     .gallery { gap:20px 14px; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); }
+    .pin-box { padding:32px 22px 26px; }
+    .pin-lock { font-size:44px; }
+    .pin-box h2 { font-size:22px; }
   }
 </style>
 </head>
@@ -179,7 +246,19 @@
 
 <div id="fx"></div>
 
-<!-- AMPLOP -->
+<!-- ===== HALAMAN PIN ===== -->
+<div id="pin-screen">
+  <div class="pin-box">
+    <div class="pin-lock">🔒</div>
+    <h2>Masukkan PIN</h2>
+    <p class="pin-hint">Khusus untuk kamu sayang 💙</p>
+    <input id="pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="off">
+    <button id="pin-btn">Buka</button>
+    <div id="pin-msg"></div>
+  </div>
+</div>
+
+<!-- ===== AMPLOP ===== -->
 <div id="intro">
   <div class="intro-title">Ada surat untukmu 💌</div>
   <div class="envelope" id="envelope" role="button" aria-label="Buka amplop">
@@ -193,7 +272,7 @@
   <div class="tap-hint">👆 Klik amplopnya ya sayang...</div>
 </div>
 
-<!-- KONTEN -->
+<!-- ===== KONTEN ===== -->
 <main id="main">
   <section class="hero reveal">
     <div class="cake">🎂</div>
@@ -218,23 +297,68 @@
 <div id="lb" role="dialog" aria-modal="true"><img id="lbImg" alt=""></div>
 <button id="musicBtn" aria-label="Putar/jeda musik">🔇</button>
 
-<audio id="bg-music" loop preload="auto"><source src="lagu.m4a" type="audio/mp4"></audio>
+<audio id="bg-music" loop preload="auto">
+  <source src="lagu.m4a" type="audio/mp4">
+</audio>
 
 <script>
   /* ====== PENGATURAN (ubah di sini) ====== */
+  const PIN_BENAR = "040111";          // ← PIN masuk
   const PESAN = "Selamat ulang tahun ya sayangku 💙\nSemoga panjang umur, sehat selalu, bahagia,\ndan semua impianmu tercapai.\nTerima kasih sudah jadi bagian terindah dalam hidupku.\nAku sayang kamu selalu! ✨";
+
   const FOTO_BARENG = ["bareng1.jpg","bareng2.jpg","bareng3.jpg","bareng4.jpg","bareng5.jpg"];
   const FOTO_ULTAH  = ["sendiri1.jpg","sendiri2.jpg","sendiri3.jpg","sendiri4.jpg","sendiri5.jpg"];
 
   const $ = id => document.getElementById(id);
   const music = $('bg-music'), musicBtn = $('musicBtn');
 
+  /* ====== HALAMAN PIN ====== */
+  const pinScreen = $('pin-screen');
+  const pinInput  = $('pin-input');
+  const pinBtn    = $('pin-btn');
+  const pinMsg    = $('pin-msg');
+  let pinUnlocked = false;
+
+  function cekPin(){
+    if(pinUnlocked) return;
+    const val = pinInput.value.trim();
+
+    if(val === PIN_BENAR){
+      pinUnlocked = true;
+      pinMsg.textContent = '✅ PIN benar, selamat datang sayang 💙';
+      pinMsg.classList.add('ok');
+      pinInput.disabled = true;
+      pinBtn.disabled = true;
+
+      // 🎵 MUSIK MULAI DI SINI (setelah PIN benar)
+      music.play().catch(() => {});
+
+      // transisi ke halaman amplop
+      setTimeout(() => {
+        pinScreen.classList.add('hide');
+      }, 900);
+    } else {
+      pinMsg.textContent = '❌ PIN salah, coba lagi ya...';
+      pinMsg.classList.remove('ok');
+      pinInput.classList.add('shake');
+      pinInput.value = '';
+      setTimeout(() => pinInput.classList.remove('shake'), 400);
+      pinInput.focus();
+    }
+  }
+
+  pinBtn.addEventListener('click', cekPin);
+  pinInput.addEventListener('keydown', e => { if(e.key === 'Enter') cekPin(); });
+  window.addEventListener('load', () => setTimeout(() => pinInput.focus(), 400));
+
+  /* ====== PLACEHOLDER ====== */
   function placeholder(txt, i){
     const cols = ['#b3e5fc','#81d4fa','#4fc3f7','#29b6f6','#0288d1'];
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><rect width="300" height="300" fill="${cols[i%5]}"/><text x="50%" y="52%" text-anchor="middle" font-size="22" fill="#fff" font-family="sans-serif">${txt}</text></svg>`;
     return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
   }
 
+  /* ====== GALERI ====== */
   function buildGallery(el, list, label, caps){
     list.forEach((src,i) => {
       const d = document.createElement('div');
@@ -251,17 +375,17 @@
   buildGallery($('g1'), FOTO_BARENG, 'Foto', ['us 💙','sweet','happy','forever','my fav']);
   buildGallery($('g2'), FOTO_ULTAH, 'Ultah', ['cantik','17++','manis','birthday girl','love u']);
 
-  /* lightbox + Esc */
+  /* ====== LIGHTBOX ====== */
   $('lb').onclick = () => $('lb').classList.remove('show');
   document.addEventListener('keydown', e => {
     if(e.key === 'Escape') $('lb').classList.remove('show');
   });
 
-  /* scroll reveal */
+  /* ====== SCROLL REVEAL ====== */
   const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.15});
   const observeAll = () => document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-  /* hati & bintang melayang */
+  /* ====== FLOATING EMOJI ====== */
   function spawnFloat(){
     const e = document.createElement('div');
     e.className = 'float';
@@ -275,7 +399,7 @@
   }
   setInterval(spawnFloat, 900);
 
-  /* konfeti */
+  /* ====== KONFETI ====== */
   function confetti(){
     const colors = ['#4fc3f7','#81d4fa','#29b6f6','#b3e5fc','#0288d1','#ffffff','#ffd54f'];
     for(let i=0;i<100;i++){
@@ -288,7 +412,7 @@
     }
   }
 
-  /* efek ketik */
+  /* ====== EFEK KETIK ====== */
   function typeText(){
     const t = $('typed'); t.textContent = ''; t.classList.remove('done');
     let i = 0;
@@ -298,25 +422,25 @@
     })();
   }
 
-  /* musik */
+  /* ====== MUSIK ====== */
   function setMusicUI(){
     musicBtn.classList.toggle('play', !music.paused);
     musicBtn.textContent = music.paused ? '🔇' : '🎵';
   }
   musicBtn.onclick = () => {
-    if(music.paused) music.play().catch(() => alert('Musik belum bisa diputar. Pastikan file musik.mp3 ada di folder yang sama.'));
+    if(music.paused) music.play().catch(() => alert('Musik belum bisa diputar. Pastikan file lagu.m4a ada di folder yang sama.'));
     else music.pause();
     setMusicUI();
   };
   music.addEventListener('play', setMusicUI);
   music.addEventListener('pause', setMusicUI);
 
-  /* buka amplop */
+  /* ====== BUKA AMPLOP ====== */
   let opened = false;
   $('envelope').addEventListener('click', () => {
     if(opened) return; opened = true;
     $('envelope').classList.add('open');
-    music.play().catch(()=>{});
+    // musik sudah diputar di halaman PIN, tidak perlu play ulang
     setTimeout(() => {
       $('intro').classList.add('hide');
       $('main').classList.add('show');
@@ -326,7 +450,7 @@
     }, 1500);
   });
 
-  /* tombol lihat amplop lagi */
+  /* ====== TOMBOL REPLAY ====== */
   $('replay').addEventListener('click', () => {
     opened = false;
     $('envelope').classList.remove('open');
