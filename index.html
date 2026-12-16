@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Cayang Atuuu 💙</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --deep: #01497c;
+    --mid: #0288d1;
+    --soft: #4fc3f7;
+    --pale: #e1f5fe;
+    --glass: rgba(255,255,255,.55);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    font-family:'Quicksand','Segoe UI',sans-serif;
+    color:var(--deep);
+    min-height:100vh;
+    background:linear-gradient(180deg,#d6f2ff 0%,#a9dcf7 45%,#7cc6f0 100%) fixed;
+    overflow-x:hidden;
+  }
+  body::before, body::after {
+    content:""; position:fixed; border-radius:50%; filter:blur(70px); z-index:0; pointer-events:none;
+  }
+  body::before { width:380px; height:380px; background:#ffffffaa; top:-120px; left:-100px; }
+  body::after  { width:420px; height:420px; background:#4fc3f755; bottom:-140px; right:-120px; }
+
+  #fx { position:fixed; inset:0; pointer-events:none; z-index:2; overflow:hidden; }
+  .float { position:absolute; bottom:-40px; opacity:0; animation:rise linear forwards; }
+  @keyframes rise {
+    0% { transform:translateY(0) translateX(0) rotate(0); opacity:0; }
+    10% { opacity:.85; }
+    100% { transform:translateY(-110vh) translateX(var(--dx)) rotate(40deg); opacity:0; }
+  }
+
+  /* ===== AMPLOP ===== */
+  #intro {
+    position:fixed; inset:0; z-index:100;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    background:linear-gradient(180deg,#d6f2ff,#8fd0f5);
+    transition:opacity .9s ease, transform .9s ease;
+  }
+  #intro.hide { opacity:0; transform:scale(1.15); pointer-events:none; }
+  .intro-title { font-family:'Pacifico',cursive; font-size:clamp(22px,6vw,32px); color:var(--deep); margin-bottom:34px; text-shadow:0 2px 0 #fff; }
+
+  .envelope { position:relative; width:min(300px,78vw); aspect-ratio:3/2; cursor:pointer; filter:drop-shadow(0 18px 28px rgba(1,73,124,.35)); animation:bob 3s ease-in-out infinite; }
+  @keyframes bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+  .env-back { position:absolute; inset:0; background:#0277bd; border-radius:10px; }
+  .env-letter {
+    position:absolute; left:8%; right:8%; top:8%; bottom:8%;
+    background:#fff; border-radius:8px; display:flex; align-items:center; justify-content:center;
+    font-family:'Pacifico',cursive; color:var(--mid); font-size:18px;
+    transition:transform .8s ease .35s, z-index 0s .35s;
+    z-index:2;
+  }
+  .env-front {
+    position:absolute; inset:0; z-index:3;
+    background:linear-gradient(180deg,#29b6f6,#0288d1);
+    -webkit-clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);
+    clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);
+    border-radius:10px;
+    transition:z-index 0s .35s;
+  }
+  .env-flap {
+    position:absolute; top:0; left:0; width:100%; height:55%;
+    background:linear-gradient(180deg,#81d4fa,#4fc3f7);
+    -webkit-clip-path:polygon(0 0,100% 0,50% 100%);
+    clip-path:polygon(0 0,100% 0,50% 100%);
+    transform-origin:top center; transition:transform .7s ease; z-index:4;
+  }
+  .env-seal { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); font-size:36px; z-index:5; animation:beat 1.3s infinite; transition:opacity .3s; }
+  @keyframes beat { 0%,100%{transform:translate(-50%,-50%) scale(1)} 30%{transform:translate(-50%,-50%) scale(1.22)} }
+
+  /* FIX: saat open, letter naik ke atas front */
+  .envelope.open .env-flap   { transform:rotateX(180deg); z-index:1; }
+  .envelope.open .env-seal   { opacity:0; }
+  .envelope.open .env-letter { transform:translateY(-55%); z-index:5; }
+  .envelope.open .env-front  { z-index:3; }
+
+  .env-from { position:absolute; bottom:-30px; right:2px; font-size:12px; font-style:italic; font-weight:700; color:var(--deep); }
+  .tap-hint { margin-top:58px; font-weight:700; color:var(--mid); animation:blink 1.6s infinite; }
+  @keyframes blink { 50%{opacity:.35} }
+
+  /* ===== KONTEN ===== */
+  #main { display:none; position:relative; z-index:10; width:100%; max-width:960px; margin:0 auto; padding:28px 18px 90px; flex-direction:column; align-items:center; }
+  #main.show { display:flex; }
+
+  .reveal { opacity:0; transform:translateY(34px); transition:opacity .9s ease, transform .9s ease; }
+  .reveal.in { opacity:1; transform:none; }
+
+  .hero {
+    width:100%; max-width:620px; text-align:center;
+    background:var(--glass); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    border:1.5px solid rgba(255,255,255,.9); border-radius:32px;
+    padding:46px 26px 38px; margin-top:20px;
+    box-shadow:0 24px 60px rgba(1,73,124,.22);
+    position:relative;
+  }
+  .hero .cake { font-size:58px; display:inline-block; animation:bob 2.6s ease-in-out infinite; }
+  .hero .small { font-weight:700; letter-spacing:4px; font-size:13px; color:var(--mid); margin-top:6px; }
+  .hero h1 {
+    font-family:'Pacifico',cursive; font-weight:400; line-height:1.3;
+    font-size:clamp(32px,9vw,54px); margin:10px 0 4px;
+    background:linear-gradient(90deg,#01579b,#29b6f6,#01579b); background-size:200% auto;
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    animation:shine 4s linear infinite;
+  }
+  @keyframes shine { to { background-position:200% center; } }
+  .divider { margin:18px auto; width:120px; height:3px; border-radius:3px; background:linear-gradient(90deg,transparent,var(--soft),transparent); }
+  #typed { min-height:170px; font-size:clamp(15px,4vw,17px); line-height:1.9; color:#0b5d93; font-weight:600; white-space:pre-wrap; }
+  #typed::after { content:"|"; margin-left:2px; animation:blink 1s infinite; }
+  #typed.done::after { content:""; }
+
+  .section-title { margin:64px 0 26px; text-align:center; }
+  .section-title span { display:block; font-size:12px; letter-spacing:4px; font-weight:700; color:var(--mid); }
+  .section-title h2 { font-family:'Pacifico',cursive; font-weight:400; font-size:clamp(24px,6vw,34px); color:var(--deep); margin-top:4px; }
+
+  .gallery { width:100%; display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:26px 20px; padding:6px; }
+  .polaroid {
+    background:#fff; padding:10px 10px 38px; border-radius:6px; position:relative; cursor:pointer;
+    box-shadow:0 12px 28px rgba(1,73,124,.25);
+    transform:rotate(var(--r)); transition:transform .35s ease, box-shadow .35s ease;
+  }
+  .polaroid:hover { transform:rotate(0) scale(1.07) translateY(-6px); box-shadow:0 20px 40px rgba(1,73,124,.4); z-index:5; }
+  .polaroid .ph { aspect-ratio:1/1; overflow:hidden; background:#b3e5fc; border-radius:3px; }
+  .polaroid img { width:100%; height:100%; object-fit:cover; display:block; }
+  .polaroid .cap { position:absolute; left:0; right:0; bottom:9px; text-align:center; font-family:'Pacifico',cursive; font-size:13px; color:var(--mid); }
+  .polaroid::before { content:""; position:absolute; top:-10px; left:50%; width:54px; height:18px; transform:translateX(-50%) rotate(-3deg); background:rgba(79,195,247,.55); border-radius:2px; }
+
+  .footer { margin-top:70px; text-align:center; font-family:'Pacifico',cursive; font-size:20px; color:var(--deep); }
+  .footer .h { display:inline-block; animation:beat2 1.3s infinite; }
+  @keyframes beat2 { 30%{transform:scale(1.3)} }
+
+  /* tombol lihat lagi */
+  .replay {
+    display:inline-block; margin-top:18px; padding:10px 24px; border-radius:30px;
+    background:var(--glass); border:1.5px solid #fff; color:var(--deep);
+    font-family:'Quicksand',sans-serif; font-weight:700; font-size:14px; cursor:pointer;
+    backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .replay:hover { transform:translateY(-3px); box-shadow:0 8px 20px rgba(1,73,124,.25); }
+
+  /* lightbox */
+  #lb { position:fixed; inset:0; z-index:200; background:rgba(1,40,70,.82); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); display:none; align-items:center; justify-content:center; padding:20px; cursor:zoom-out; }
+  #lb.show { display:flex; animation:fade .3s ease; }
+  @keyframes fade { from{opacity:0} to{opacity:1} }
+  #lb img { max-width:100%; max-height:88vh; border:8px solid #fff; border-radius:8px; box-shadow:0 20px 60px rgba(0,0,0,.5); }
+
+  /* tombol musik */
+  #musicBtn {
+    position:fixed; right:16px; bottom:16px; z-index:150; width:52px; height:52px; border-radius:50%;
+    border:2px solid #fff; background:var(--glass); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    font-size:22px; cursor:pointer;
+    box-shadow:0 8px 20px rgba(1,73,124,.3); display:none;
+    transition:transform .2s ease;
+  }
+  #musicBtn:hover { transform:scale(1.1); }
+  #musicBtn.show { display:block; }
+  #musicBtn.play { animation:spin 5s linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+
+  .confetti { position:fixed; top:-20px; z-index:90; pointer-events:none; animation:fall linear forwards; }
+  @keyframes fall { to { transform:translateY(105vh) rotate(720deg); opacity:.2; } }
+
+  /* mobile tweaks */
+  @media (max-width:520px){
+    .hero { padding:36px 18px 30px; border-radius:26px; }
+    #typed { min-height:190px; font-size:14.5px; }
+    .section-title { margin:50px 0 20px; }
+    .gallery { gap:20px 14px; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); }
+  }
+</style>
+</head>
+<body>
+
+<div id="fx"></div>
+
+<!-- AMPLOP -->
+<div id="intro">
+  <div class="intro-title">Ada surat untukmu 💌</div>
+  <div class="envelope" id="envelope" role="button" aria-label="Buka amplop">
+    <div class="env-back"></div>
+    <div class="env-letter">For You 💙</div>
+    <div class="env-front"></div>
+    <div class="env-flap"></div>
+    <div class="env-seal">💙</div>
+    <div class="env-from">from vicky for my girlfriend</div>
+  </div>
+  <div class="tap-hint">👆 Klik amplopnya ya sayang...</div>
+</div>
+
+<!-- KONTEN -->
+<main id="main">
+  <section class="hero reveal">
+    <div class="cake">🎂</div>
+    <div class="small">SELAMAT ULANG TAHUN</div>
+    <h1>Happy Birthday<br>Cayang Atuuu 💙</h1>
+    <div class="divider"></div>
+    <p id="typed"></p>
+  </section>
+
+  <div class="section-title reveal"><span>KENANGAN KITA</span><h2>5 Foto Bareng 📸</h2></div>
+  <div class="gallery" id="g1"></div>
+
+  <div class="section-title reveal"><span>SI PENJELMA CANTIK</span><h2>5 Foto Yang Berulang Tahun 🎂</h2></div>
+  <div class="gallery" id="g2"></div>
+
+  <div class="footer reveal">
+    <span class="h">💙</span> With love, Vicky <span class="h">💙</span>
+    <button class="replay" id="replay">🔁 Lihat amplop lagi</button>
+  </div>
+</main>
+
+<div id="lb" role="dialog" aria-modal="true"><img id="lbImg" alt=""></div>
+<button id="musicBtn" aria-label="Putar/jeda musik">🔇</button>
+
+<audio id="bg-music" loop preload="auto"><source src="musik.mp3" type="audio/mpeg"></audio>
+
+<script>
+  /* ====== PENGATURAN (ubah di sini) ====== */
+  const PESAN = "Selamat ulang tahun ya sayangku 💙\nSemoga panjang umur, sehat selalu, bahagia,\ndan semua impianmu tercapai.\nTerima kasih sudah jadi bagian terindah dalam hidupku.\nAku sayang kamu selalu! ✨";
+  const FOTO_BARENG = ["foto-bareng-1.jpg","foto-bareng-2.jpg","foto-bareng-3.jpg","foto-bareng-4.jpg","foto-bareng-5.jpg"];
+  const FOTO_ULTAH  = ["foto-ultah-1.jpg","foto-ultah-2.jpg","foto-ultah-3.jpg","foto-ultah-4.jpg","foto-ultah-5.jpg"];
+
+  const $ = id => document.getElementById(id);
+  const music = $('bg-music'), musicBtn = $('musicBtn');
+
+  function placeholder(txt, i){
+    const cols = ['#b3e5fc','#81d4fa','#4fc3f7','#29b6f6','#0288d1'];
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><rect width="300" height="300" fill="${cols[i%5]}"/><text x="50%" y="52%" text-anchor="middle" font-size="22" fill="#fff" font-family="sans-serif">${txt}</text></svg>`;
+    return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+  }
+
+  function buildGallery(el, list, label, caps){
+    list.forEach((src,i) => {
+      const d = document.createElement('div');
+      d.className = 'polaroid reveal';
+      d.style.setProperty('--r', ((i%2?1:-1) * (1.5 + (i%3))) + 'deg');
+      d.style.transitionDelay = (i*80)+'ms';
+      d.innerHTML = `<div class="ph"><img src="${src}" alt="${label} ${i+1}" loading="lazy"></div><div class="cap">${caps[i%caps.length]}</div>`;
+      const img = d.querySelector('img');
+      img.onerror = () => { img.onerror = null; img.src = placeholder(`${label} ${i+1}`, i); };
+      d.onclick = () => { $('lbImg').src = img.src; $('lb').classList.add('show'); };
+      el.appendChild(d);
+    });
+  }
+  buildGallery($('g1'), FOTO_BARENG, 'Foto', ['us 💙','sweet','happy','forever','my fav']);
+  buildGallery($('g2'), FOTO_ULTAH, 'Ultah', ['cantik','17++','manis','birthday girl','love u']);
+
+  /* lightbox + Esc */
+  $('lb').onclick = () => $('lb').classList.remove('show');
+  document.addEventListener('keydown', e => {
+    if(e.key === 'Escape') $('lb').classList.remove('show');
+  });
+
+  /* scroll reveal */
+  const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.15});
+  const observeAll = () => document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  /* hati & bintang melayang */
+  function spawnFloat(){
+    const e = document.createElement('div');
+    e.className = 'float';
+    e.textContent = ['💙','✨','🩵','🎈','💎'][Math.floor(Math.random()*5)];
+    e.style.left = Math.random()*100 + 'vw';
+    e.style.fontSize = (14 + Math.random()*18) + 'px';
+    e.style.setProperty('--dx', (Math.random()*80-40) + 'px');
+    e.style.animationDuration = (7 + Math.random()*6) + 's';
+    $('fx').appendChild(e);
+    setTimeout(() => e.remove(), 14000);
+  }
+  setInterval(spawnFloat, 900);
+
+  /* konfeti */
+  function confetti(){
+    const colors = ['#4fc3f7','#81d4fa','#29b6f6','#b3e5fc','#0288d1','#ffffff','#ffd54f'];
+    for(let i=0;i<100;i++){
+      const c = document.createElement('div');
+      c.className = 'confetti';
+      const s = Math.random()*8+6;
+      c.style.cssText += `left:${Math.random()*100}vw;width:${s}px;height:${s}px;background:${colors[Math.floor(Math.random()*colors.length)]};border-radius:${Math.random()>.5?'50%':'2px'};animation-duration:${Math.random()*2+2.5}s;animation-delay:${Math.random()*1.5}s`;
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 6500);
+    }
+  }
+
+  /* efek ketik */
+  function typeText(){
+    const t = $('typed'); t.textContent = ''; t.classList.remove('done');
+    let i = 0;
+    (function step(){
+      t.textContent = PESAN.slice(0, ++i);
+      if(i < PESAN.length) setTimeout(step, 45); else t.classList.add('done');
+    })();
+  }
+
+  /* musik */
+  function setMusicUI(){
+    musicBtn.classList.toggle('play', !music.paused);
+    musicBtn.textContent = music.paused ? '🔇' : '🎵';
+  }
+  musicBtn.onclick = () => {
+    if(music.paused) music.play().catch(() => alert('Musik belum bisa diputar. Pastikan file musik.mp3 ada di folder yang sama.'));
+    else music.pause();
+    setMusicUI();
+  };
+  music.addEventListener('play', setMusicUI);
+  music.addEventListener('pause', setMusicUI);
+
+  /* buka amplop */
+  let opened = false;
+  $('envelope').addEventListener('click', () => {
+    if(opened) return; opened = true;
+    $('envelope').classList.add('open');
+    music.play().catch(()=>{});
+    setTimeout(() => {
+      $('intro').classList.add('hide');
+      $('main').classList.add('show');
+      musicBtn.classList.add('show'); setMusicUI();
+      observeAll(); confetti(); setTimeout(confetti, 1600);
+      setTimeout(typeText, 900);
+    }, 1500);
+  });
+
+  /* tombol lihat amplop lagi */
+  $('replay').addEventListener('click', () => {
+    opened = false;
+    $('envelope').classList.remove('open');
+    $('main').classList.remove('show');
+    $('intro').classList.remove('hide');
+    musicBtn.classList.remove('show');
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+</script>
+</body>
+</html>
